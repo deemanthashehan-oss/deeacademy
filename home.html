@@ -187,12 +187,20 @@ section{padding:88px 0}
   gap: 10px;
   margin-top: auto;
 }
-.challenge-actions button {
-  flex: 1;
+.challenge-actions button,
+.challenge-actions .challenge-calculator-link {
+  flex: 1 1 0;
+  min-width: 0;
   font-size: .8rem;
   padding: 10px;
   border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
+@media(max-width:520px){.challenge-actions{flex-wrap:wrap}.challenge-actions button,.challenge-actions .challenge-calculator-link{flex:1 1 100%}}
 
 .sym{position:absolute;font-family:'Poppins',sans-serif;font-weight:800;color:rgba(255,255,255,.11);pointer-events:none;user-select:none;z-index:1}
 .sym-1{top:12%;left:4%;font-size:5rem;animation:drift 12s ease-in-out infinite}
@@ -544,6 +552,7 @@ section{padding:88px 0}
         <div class="challenge-actions">
           <button class="btn btn-primary btn-sm" onclick="toggleAnswer()" id="reveal-btn">Show Answer</button>
           <button class="btn btn-ghost btn-sm" onclick="nextChallenge()">Next Challenge →</button>
+          <a class="btn btn-ghost btn-sm challenge-calculator-link" id="challenge-calculator-link" href="home.html?calc=algebra#calculators">🧮 Try with Calculator</a>
         </div>
       </div>
     </div>
@@ -1217,16 +1226,16 @@ section{padding:88px 0}
 
   /* DAILY MATH CHALLENGE LOGIC */
   const challenges = [
-    { q: "Solve for x: 3x + 7 = 22", a: "x = 5" },
-    { q: "What is the area of a circle with radius 5 cm? (Use π = 3.14)", a: "78.5 cm²" },
-    { q: "Find the next number in the sequence: 2, 6, 12, 20, 30, ...", a: "42 (Add 4, 6, 8, 10, 12...)" },
-    { q: "If a triangle has angles 45° and 45°, what is the third angle?", a: "90°" },
-    { q: "Simplify: 2³ × 2⁴", a: "2⁷ = 128" },
-    { q: "Solve for y: 2y - 5 = 15", a: "y = 10" },
-    { q: "What is the square root of 144?", a: "12" },
-    { q: "Find the value of x: x² = 49 (where x > 0)", a: "x = 7" },
-    { q: "What is 15% of 200?", a: "30" },
-    { q: "Calculate the perimeter of a square with side length 8 cm.", a: "32 cm" }
+    { q: "Solve for x: 3x + 7 = 22", a: "x = 5", calc: "algebra" },
+    { q: "What is the area of a circle with radius 5 cm? (Use π = 3.14)", a: "78.5 cm²", calc: "area" },
+    { q: "Find the next number in the sequence: 2, 6, 12, 20, 30, ...", a: "42 (Add 4, 6, 8, 10, 12...)", calc: "algebra" },
+    { q: "If a triangle has angles 45° and 45°, what is the third angle?", a: "90°", calc: "area" },
+    { q: "Simplify: 2³ × 2⁴", a: "2⁷ = 128", calc: "log" },
+    { q: "Solve for y: 2y - 5 = 15", a: "y = 10", calc: "algebra" },
+    { q: "What is the square root of 144?", a: "12", calc: "log" },
+    { q: "Find the value of x: x² = 49 (where x > 0)", a: "x = 7", calc: "algebra" },
+    { q: "What is 15% of 200?", a: "30", calc: "percentage" },
+    { q: "Calculate the perimeter of a square with side length 8 cm.", a: "32 cm", calc: "area" }
   ];
 
   let currentChallengeIndex = 0;
@@ -1239,7 +1248,12 @@ section{padding:88px 0}
     
     questionEl.textContent = challenges[index].q;
     answerEl.textContent = "Answer: " + challenges[index].a;
-    
+    const calculatorLink = document.getElementById('challenge-calculator-link');
+    if (calculatorLink) {
+      const calculator = challenges[index].calc || 'algebra';
+      calculatorLink.href = 'home.html?calc=' + encodeURIComponent(calculator) + '#calculators';
+    }
+
     answerEl.classList.remove('show');
     isAnswerRevealed = false;
     btn.textContent = "Show Answer";
