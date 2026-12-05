@@ -454,6 +454,16 @@ section{padding:88px 0}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* DAILY UPDATES & SOCIAL FOLLOW */
+.daily-updates-section{padding:76px 0;background:#eef3fb}
+.daily-follow-card{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px 34px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.daily-follow-copy{max-width:620px}
+.daily-follow-copy h3{font-size:1.35rem;margin-bottom:10px}
+.daily-follow-copy p{color:var(--muted)}
+.daily-follow-actions{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:720px){.daily-follow-card{flex-direction:column;align-items:flex-start;padding:24px}.daily-follow-actions{width:100%}.daily-follow-actions .btn{width:100%;text-align:center}}
+
 </style>
 </head>
 
@@ -478,6 +488,7 @@ section{padding:88px 0}
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#classes">Classes</a>
+      <a href="#daily-updates">Daily Questions</a>
       <a href="#calculators">Calculators</a>
       <a href="#why">Why Us</a>
       <a href="#reviews">Reviews</a>
@@ -505,10 +516,10 @@ section{padding:88px 0}
         Dee Academy makes mathematics easier to understand through clear explanations, structured practice and supportive teaching —
         in both <strong>English medium</strong> and <strong>Sinhala medium</strong>.
         With <strong>daily quizzes, unit tests and term exams</strong>, we build strong fundamentals,
-        sharpen problem-solving skills, and prepare students for school tests and the O/Level examination.
+        sharpen problem-solving skills, and support students in their mathematics learning journey. Our current class programmes are for Grades 9, 10 and 11.
       </p>
       <div class="hero-actions">
-        <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20book%20a%20free%20trial%20class." target="_blank" class="btn btn-accent">Book a Free Trial Class →</a>
+        <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20know%20about%20the%20current%20classes." target="_blank" rel="noopener noreferrer" class="btn btn-accent">Enquire About Classes →</a>
         <a href="#calculators" class="btn btn-ghost">Try Our Calculators</a>
       </div>
       <div class="hero-badges">
@@ -582,7 +593,7 @@ section{padding:88px 0}
     <div class="section-head reveal">
       <span class="eyebrow">Our Classes</span>
       <h2>Explore Our Mathematics Classes</h2>
-      <p>Explore our currently featured mathematics programmes. Classes are supported by clear explanations, guided practice, regular quizzes and assessments, with English and Sinhala medium options.</p>
+      <p>Currently conducting Grade 9, Grade 10 and Grade 11 Mathematics classes in English and Sinhala medium. Contact us through Facebook or WhatsApp for class details and enrolment.</p>
     </div>
     <div class="class-grid">
       <article class="class-card reveal">
@@ -598,7 +609,7 @@ section{padding:88px 0}
           <li class="assessment">Daily quizzes + unit tests</li>
           <li class="assessment">Term exam preparation</li>
         </ul>
-        <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20enrol%20in%20the%20Grade%209%20class." target="_blank" class="class-link">Enrol now →</a>
+        <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20enrol%20in%20the%20Grade%209%20class." target="_blank" class="class-link">Enquire via WhatsApp →</a>
       </article>
       <article class="class-card featured reveal">
         <div class="class-icon ic-amber">G10</div>
@@ -613,7 +624,7 @@ section{padding:88px 0}
           <li class="assessment">Daily quizzes + unit tests</li>
           <li class="assessment">Term exam preparation</li>
         </ul>
-        <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20enrol%20in%20the%20Grade%2010%20class." target="_blank" class="class-link">Enrol now →</a>
+        <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20enrol%20in%20the%20Grade%2010%20class." target="_blank" class="class-link">Enquire via WhatsApp →</a>
       </article>
       <article class="class-card reveal">
         <div class="class-icon ic-mint">G11</div>
@@ -628,7 +639,7 @@ section{padding:88px 0}
           <li class="assessment">Daily quizzes + unit tests</li>
           <li class="assessment">Term exam preparation</li>
         </ul>
-        <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20enrol%20in%20the%20Grade%2011%20class." target="_blank" class="class-link">Enrol now →</a>
+        <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20enrol%20in%20the%20Grade%2011%20class." target="_blank" class="class-link">Enquire via WhatsApp →</a>
       </article>
       <article class="class-card reveal">
         <div class="class-icon ic-violet">★</div>
@@ -642,7 +653,7 @@ section{padding:88px 0}
           <li>Ideal for last-minute preparation</li>
           <li class="assessment">Practice quizzes &amp; mock tests</li>
         </ul>
-        <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20enrol%20in%20the%20Revision%20%26%20Paper%20Class." target="_blank" class="class-link">Enrol now →</a>
+        <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20enrol%20in%20the%20Revision%20%26%20Paper%20Class." target="_blank" class="class-link">Enquire via WhatsApp →</a>
       </article>
     </div>
 
@@ -932,13 +943,34 @@ section{padding:88px 0}
   </div>
 </section>
 
+<!-- DAILY UPDATES -->
+<section id="daily-updates" class="daily-updates-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Stay Connected</span>
+      <h2>Daily Updates &amp; New Mathematics Questions</h2>
+      <p>Follow Dee Academy on social media for regularly shared mathematics questions, learning updates, class announcements and useful reminders. Try the questions, practise regularly and keep improving!</p>
+    </div>
+    <div class="daily-follow-card reveal">
+      <div class="daily-follow-copy">
+        <h3>A new question is a new opportunity to learn.</h3>
+        <p>Join our online learning community and stay connected with Dee Academy. Follow our pages so you don't miss the latest questions and updates.</p>
+      </div>
+      <div class="daily-follow-actions">
+        <a class="btn btn-primary" href="https://www.facebook.com/share/1TnMDweVSd/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Follow on Facebook →</a>
+        <a class="btn btn-ghost" href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I%20would%20like%20to%20receive%20class%20updates%20and%20mathematics%20questions." target="_blank" rel="noopener noreferrer">Connect on WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Get Started</span>
-      <h2>Join a class or book a free trial</h2>
-      <p>Tell us what mathematics support you are looking for and your preferred medium. We’ll get back to you with relevant class details and available options.</p>
+      <h2>Ask about our current classes</h2>
+      <p>Our current classes are for Grades 9, 10 and 11. Contact us through Facebook or WhatsApp to ask about schedules, available places and enrolment.</p>
     </div>
     <div class="contact-grid">
       <div class="contact-info reveal">
@@ -970,7 +1002,7 @@ section{padding:88px 0}
 
       <div class="form-card reveal">
         <h3>Send an Enquiry</h3>
-        <p>Fill in the form below — clicking submit will open WhatsApp to send the message directly to us.</p>
+        <p>Send your enquiry through this form. When you submit, WhatsApp will open with your message ready to send. You can also contact us through our Facebook page.</p>
         <form id="enquiryForm" novalidate>
           <div class="form-row">
             <div class="field"><label for="name">Full Name <span class="req">*</span></label><input type="text" id="name" placeholder="e.g. Nimal Perera" required></div>
@@ -981,12 +1013,11 @@ section{padding:88px 0}
             <div class="field"><label for="grade">Grade / Class <span class="req">*</span></label>
               <select id="grade" required>
                 <option value="">Select grade / level</option>
-                <option>Primary (Grade 1–5)</option>
-                <option>Junior Secondary (Grade 6–9)</option>
-                <option>O/L (Grade 10–11)</option>
-                <option>A/L (Grade 12–13)</option>
+                <option>Grade 9 Mathematics</option>
+                <option>Grade 10 Mathematics</option>
+                <option>Grade 11 Mathematics</option>
                 <option>Revision &amp; Paper Classes</option>
-                <option>Other / Not sure</option>
+                <option>General enquiry</option>
               </select>
             </div>
             <div class="field"><label for="medium">Medium <span class="req">*</span></label>
@@ -1010,9 +1041,9 @@ section{padding:88px 0}
 <!-- CTA -->
 <div class="container">
   <div class="cta-band reveal">
-    <h2>Ready to make maths your strongest subject?</h2>
-    <p>Join Dee Academy to strengthen your mathematical understanding, build confidence and develop problem-solving skills through structured learning and regular practice.</p>
-    <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20reserve%20a%20seat." target="_blank" class="btn btn-accent">Reserve Your Seat →</a>
+    <h2>Ready to strengthen your mathematics skills?</h2>
+    <p>Our current classes are for Grades 9–11. Contact us through Facebook or WhatsApp for details, and follow our pages for daily updates and new mathematics questions.</p>
+    <a href="https://wa.me/94701038772?text=Hi%20Dee%20Academy,%20I'd%20like%20to%20reserve%20a%20seat." target="_blank" class="btn btn-accent">Contact Dee Academy →</a>
   </div>
 </div>
 
@@ -1040,6 +1071,7 @@ section{padding:88px 0}
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About Us</a></li>
           <li><a href="#classes">Classes</a></li>
+          <li><a href="#daily-updates">Daily Questions &amp; Updates</a></li>
           <li><a href="#calculators">Calculators</a></li>
           <li><a href="#why">Why Us</a></li>
           <li><a href="#reviews">Reviews</a></li>
