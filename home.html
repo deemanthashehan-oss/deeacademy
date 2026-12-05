@@ -710,7 +710,7 @@ section{padding:88px 0}
     <div class="section-head reveal">
       <span class="eyebrow">Student Tools</span>
       <h2>O/L Maths Calculators</h2>
-      <p>Free calculators built by Dee Academy — Area, Volume, Pythagoras, Logarithms. All work right here in the page.</p>
+      <p>Free calculators built by Dee Academy for Grades 9–11 — explore geometry, algebra, fractions, percentages, ratios and statistics.</p>
     </div>
     <div class="calc-app reveal">
       <div class="calc-app-head">
@@ -721,7 +721,7 @@ section{padding:88px 0}
             <p>Grade 9–11 · Local Syllabus</p>
           </div>
         </div>
-        <a href="https://deemanthashehan-oss.github.io/index/" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Open Full App ↗</a>
+        <a href="https://deemanthashehan-oss.github.io/deeacademy/home.html#calculators" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Open Full App ↗</a>
       </div>
 
       <div class="calc-tabs-nav" role="tablist">
@@ -729,6 +729,12 @@ section{padding:88px 0}
         <button data-calc-tab="volume">📦 Volume</button>
         <button data-calc-tab="pythagoras">🔢 Pythagoras</button>
         <button data-calc-tab="log">🔢 Logarithms</button>
+        <button data-calc-tab="fractions">½ Fractions</button>
+        <button data-calc-tab="percentage">％ Percentage</button>
+        <button data-calc-tab="ratio">⚖️ Ratio</button>
+        <button data-calc-tab="statistics">📊 Statistics</button>
+        <button data-calc-tab="algebra">x Algebra</button>
+        <button data-calc-tab="interest">💰 Simple Interest</button>
       </div>
 
       <!-- AREA -->
@@ -899,9 +905,63 @@ section{padding:88px 0}
         </div>
       </div>
 
+      <!-- FRACTION CALCULATOR -->
+      <div class="calc-panel" data-calc-panel="fractions">
+        <div class="calc-cards"><div class="calc-card" style="grid-column:1/-1">
+          <h4>½ Fraction Calculator</h4><div class="calc-formula">a/b  operation  c/d</div>
+          <div class="calc-input"><label>First numerator</label><input type="number" id="frac-a" step="1" placeholder="e.g. 3"></div>
+          <div class="calc-input"><label>First denominator</label><input type="number" id="frac-b" step="1" min="1" placeholder="e.g. 4"></div>
+          <div class="calc-input"><label>Operation</label><select id="frac-op"><option value="+">Addition (+)</option><option value="-">Subtraction (−)</option><option value="*">Multiplication (×)</option><option value="/">Division (÷)</option></select></div>
+          <div class="calc-input"><label>Second numerator</label><input type="number" id="frac-c" step="1" placeholder="e.g. 1"></div>
+          <div class="calc-input"><label>Second denominator</label><input type="number" id="frac-d" step="1" min="1" placeholder="e.g. 8"></div>
+          <button class="calc-btn" onclick="calcFraction()">Calculate fraction</button><div class="calc-result empty" id="frac-result">Enter both fractions</div>
+        </div></div>
+      </div>
+
+      <!-- PERCENTAGE CALCULATOR -->
+      <div class="calc-panel" data-calc-panel="percentage"><div class="calc-cards"><div class="calc-card" style="grid-column:1/-1">
+        <h4>％ Percentage Calculator</h4><div class="calc-formula">(percentage ÷ 100) × number</div>
+        <div class="calc-input"><label>Find what percentage?</label><input type="number" id="pct-rate" step="any" placeholder="e.g. 15"></div>
+        <div class="calc-input"><label>Of this number</label><input type="number" id="pct-number" step="any" placeholder="e.g. 240"></div>
+        <button class="calc-btn" onclick="calcPercentage()">Calculate</button><div class="calc-result empty" id="pct-result">Enter percentage and number</div>
+      </div></div></div>
+
+      <!-- RATIO CALCULATOR -->
+      <div class="calc-panel" data-calc-panel="ratio"><div class="calc-cards"><div class="calc-card" style="grid-column:1/-1">
+        <h4>⚖️ Ratio Simplifier</h4><div class="calc-formula">Divide both terms by the HCF</div>
+        <div class="calc-input"><label>First term</label><input type="number" id="ratio-a" step="1" min="0" placeholder="e.g. 18"></div>
+        <div class="calc-input"><label>Second term</label><input type="number" id="ratio-b" step="1" min="0" placeholder="e.g. 24"></div>
+        <button class="calc-btn" onclick="calcRatio()">Simplify ratio</button><div class="calc-result empty" id="ratio-result">Enter two positive whole numbers</div>
+      </div></div></div>
+
+      <!-- STATISTICS CALCULATOR -->
+      <div class="calc-panel" data-calc-panel="statistics"><div class="calc-cards"><div class="calc-card" style="grid-column:1/-1">
+        <h4>📊 Statistics Calculator</h4><div class="calc-formula">Mean · Median · Mode · Range</div>
+        <div class="calc-input"><label>Enter numbers separated by commas</label><textarea id="stats-values" rows="3" placeholder="e.g. 4, 6, 8, 10, 12"></textarea></div>
+        <button class="calc-btn" onclick="calcStatistics()">Calculate statistics</button><div class="calc-result empty" id="stats-result">Enter a list of numbers</div>
+      </div></div></div>
+
+      <!-- ALGEBRA CALCULATOR -->
+      <div class="calc-panel" data-calc-panel="algebra"><div class="calc-cards"><div class="calc-card" style="grid-column:1/-1">
+        <h4>x Linear Equation Calculator</h4><div class="calc-formula">ax + b = c</div>
+        <div class="calc-input"><label>Coefficient a</label><input type="number" id="alg-a" step="any" placeholder="e.g. 3"></div>
+        <div class="calc-input"><label>Constant b</label><input type="number" id="alg-b" step="any" placeholder="e.g. 7"></div>
+        <div class="calc-input"><label>Right-hand side c</label><input type="number" id="alg-c" step="any" placeholder="e.g. 22"></div>
+        <button class="calc-btn" onclick="calcAlgebra()">Solve for x</button><div class="calc-result empty" id="alg-result">Enter a, b and c</div>
+      </div></div></div>
+
+      <!-- SIMPLE INTEREST CALCULATOR -->
+      <div class="calc-panel" data-calc-panel="interest"><div class="calc-cards"><div class="calc-card" style="grid-column:1/-1">
+        <h4>💰 Simple Interest Calculator</h4><div class="calc-formula">I = (P × R × T) ÷ 100</div>
+        <div class="calc-input"><label>Principal amount (P)</label><input type="number" id="si-p" min="0" step="any" placeholder="e.g. 10000"></div>
+        <div class="calc-input"><label>Annual interest rate (%)</label><input type="number" id="si-r" min="0" step="any" placeholder="e.g. 8"></div>
+        <div class="calc-input"><label>Time (years)</label><input type="number" id="si-t" min="0" step="any" placeholder="e.g. 2"></div>
+        <button class="calc-btn" onclick="calcInterest()">Calculate interest</button><div class="calc-result empty" id="si-result">Enter principal, rate and time</div>
+      </div></div></div>
+
       <div class="calc-app-footer">
         <span>💡 Need quizzes, student login, WhatsApp image upload?</span>
-        <a href="https://deemanthashehan-oss.github.io/index/" target="_blank" rel="noopener noreferrer">Open the full Dee Academy app ↗</a>
+        <a href="https://deemanthashehan-oss.github.io/deeacademy/home.html#calculators" target="_blank" rel="noopener noreferrer">Open the full Dee Academy app ↗</a>
       </div>
     </div>
   </div>
@@ -1212,15 +1272,19 @@ section{padding:88px 0}
   loadChallenge(0);
 
   /* Calculator tabs */
+  function activateCalculator(name) {
+    const btn = document.querySelector('[data-calc-tab="' + name + '"]');
+    const panel = document.querySelector('[data-calc-panel="' + name + '"]');
+    if (!btn || !panel) return;
+    document.querySelectorAll('[data-calc-tab]').forEach(function (b) { b.classList.remove('active'); });
+    document.querySelectorAll('.calc-panel').forEach(function (p) { p.classList.remove('active'); });
+    btn.classList.add('active'); panel.classList.add('active');
+  }
   document.querySelectorAll('[data-calc-tab]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('[data-calc-tab]').forEach(function (b) { b.classList.remove('active'); });
-      document.querySelectorAll('.calc-panel').forEach(function (p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      const panel = document.querySelector('[data-calc-panel="' + btn.dataset.calcTab + '"]');
-      if (panel) panel.classList.add('active');
-    });
+    btn.addEventListener('click', function () { activateCalculator(btn.dataset.calcTab); });
   });
+  const requestedCalc = new URLSearchParams(window.location.search).get('calc');
+  if (requestedCalc) activateCalculator(requestedCalc);
 
   function fmt(n, dec) {
     if (dec === undefined) dec = 2;
@@ -1412,6 +1476,19 @@ section{padding:88px 0}
       '<div style="margin-top:6px">log₁₀(' + fmt(val, 4) + ') = <b style="color:#fbbf24;font-size:1.2rem">' + fmt(logVal, 4) + '</b></div>'
     );
   };
+
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t;}return a||1;}
+  window.calcFraction=function(){
+    const a=Number(document.getElementById('frac-a').value),b=Number(document.getElementById('frac-b').value),c=Number(document.getElementById('frac-c').value),d=Number(document.getElementById('frac-d').value),op=document.getElementById('frac-op').value;
+    if(![a,b,c,d].every(Number.isFinite)||!b||!d)return showResult('frac-result','Enter valid numerators and non-zero denominators',true);
+    let n,den;if(op==='+'){n=a*d+c*b;den=b*d;}else if(op==='-'){n=a*d-c*b;den=b*d;}else if(op==='*'){n=a*c;den=b*d;}else{if(c===0)return showResult('frac-result','Cannot divide by zero',true);n=a*d;den=b*c;}
+    if(den<0){n=-n;den=-den;}const g=gcd(n,den);showResult('frac-result','Answer = <b>'+n/g+'/'+den/g+'</b> <span style="font-size:.85rem">(unsimplified: '+n+'/'+den+')</span>');
+  };
+  window.calcPercentage=function(){const r=Number(document.getElementById('pct-rate').value),n=Number(document.getElementById('pct-number').value);if(!document.getElementById('pct-rate').value||!document.getElementById('pct-number').value)return showResult('pct-result','Enter both values',true);showResult('pct-result',r+'% of '+n+' = <b>'+fmt(r*n/100,4)+'</b>');};
+  window.calcRatio=function(){const a=Number(document.getElementById('ratio-a').value),b=Number(document.getElementById('ratio-b').value);if(!Number.isInteger(a)||!Number.isInteger(b)||a<=0||b<=0)return showResult('ratio-result','Enter two positive whole numbers',true);const g=gcd(a,b);showResult('ratio-result','Simplified ratio = <b>'+a/g+' : '+b/g+'</b>');};
+  window.calcStatistics=function(){const raw=document.getElementById('stats-values').value.trim();const vals=raw.split(/[ ,;]+/).filter(Boolean).map(Number);if(!vals.length||vals.some(v=>!Number.isFinite(v)))return showResult('stats-result','Enter valid numbers separated by commas',true);const sorted=vals.slice().sort((a,b)=>a-b),sum=vals.reduce((x,y)=>x+y,0),mid=Math.floor(sorted.length/2),median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2,counts=new Map();vals.forEach(v=>counts.set(v,(counts.get(v)||0)+1));const max=Math.max(...counts.values()),modes=max===1?'No mode':Array.from(counts).filter(x=>x[1]===max).map(x=>x[0]).join(', ');showResult('stats-result','Count = <b>'+vals.length+'</b><br>Mean = <b>'+fmt(sum/vals.length,4)+'</b><br>Median = <b>'+fmt(median,4)+'</b><br>Mode = <b>'+modes+'</b><br>Range = <b>'+fmt(sorted[sorted.length-1]-sorted[0],4)+'</b>');};
+  window.calcAlgebra=function(){const a=Number(document.getElementById('alg-a').value),b=Number(document.getElementById('alg-b').value),c=Number(document.getElementById('alg-c').value);if(!document.getElementById('alg-a').value||!document.getElementById('alg-b').value||!document.getElementById('alg-c').value)return showResult('alg-result','Enter all three values',true);if(a===0)return showResult('alg-result','Coefficient a cannot be zero',true);showResult('alg-result','x = (c − b) ÷ a = ('+c+' − '+b+') ÷ '+a+' = <b>'+fmt((c-b)/a,5)+'</b>');};
+  window.calcInterest=function(){const p=Number(document.getElementById('si-p').value),r=Number(document.getElementById('si-r').value),t=Number(document.getElementById('si-t').value);if(!document.getElementById('si-p').value||!document.getElementById('si-r').value||!document.getElementById('si-t').value||p<0||r<0||t<0)return showResult('si-result','Enter valid non-negative values',true);const interest=p*r*t/100;showResult('si-result','Simple interest = <b>'+fmt(interest,2)+'</b><br>Total amount = <b>'+fmt(p+interest,2)+'</b>');};
 
   /* Form submits directly to WhatsApp */
   const form = document.getElementById('enquiryForm');
