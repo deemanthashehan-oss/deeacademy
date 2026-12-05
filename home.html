@@ -189,18 +189,26 @@ section{padding:88px 0}
 }
 .challenge-actions button,
 .challenge-actions .challenge-calculator-link {
-  flex: 1 1 0;
+  flex: 0.9 1 0;
   min-width: 0;
-  font-size: .8rem;
-  padding: 10px;
+  font-size: .76rem;
+  padding: 10px 7px;
   border-radius: 8px;
   text-align: center;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
 }
-@media(max-width:520px){.challenge-actions{flex-wrap:wrap}.challenge-actions button,.challenge-actions .challenge-calculator-link{flex:1 1 100%}}
+.challenge-actions .challenge-calculator-link {
+  flex: 1.3 1 0;
+  font-size: .72rem;
+}
+@media(max-width:520px){
+  .challenge-actions{flex-wrap:wrap}
+  .challenge-actions button,.challenge-actions .challenge-calculator-link{flex:1 1 100%;font-size:.82rem}
+}
 
 .sym{position:absolute;font-family:'Poppins',sans-serif;font-weight:800;color:rgba(255,255,255,.11);pointer-events:none;user-select:none;z-index:1}
 .sym-1{top:12%;left:4%;font-size:5rem;animation:drift 12s ease-in-out infinite}
